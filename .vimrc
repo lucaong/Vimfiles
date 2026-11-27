@@ -228,11 +228,14 @@ set completeopt-=preview
 
 " Ale
 let g:airline#extensions#ale#enabled = 1
-let g:ale_linters = {'jsx': ['standard'], 'javascript': ['standard'], 'elixir': ['elixir-ls'], 'rust': ['cargo', 'analyzer']}
+let g:ale_linters = {'jsx': ['eslint'], 'tsx': ['eslint'], 'javascript': ['eslint'], 'typescript': ['eslint'], 'elixir': ['elixir-ls'], 'rust': ['cargo', 'analyzer']}
 let g:ale_linter_aliases = {'jsx': 'css'}
-let g:ale_fixers = {'jsx': ['standard'], 'javascript': ['standard'], 'elixir': ['mix_format'], 'rust': ['rustfmt']}
+let g:ale_linters_explicit = 1
+let g:ale_fixers = {'jsx': ['prettier'], 'tsx': ['prettier'], 'javascript': ['prettier'], 'typescript': ['prettier'], 'elixir': ['mix_format'], 'rust': ['rustfmt']}
 let g:ale_elixir_elixir_ls_release = $HOME.'/.vim/bundle/elixir-ls/release'
 let g:ale_rust_analyzer_executable = $HOME.'/.vim/executables/rust-analyzer'
+let g:ale_fix_on_save = 1
+
 nmap <silent> <C-k> <Plug>(ale_previous_wrap)
 nmap <silent> <C-j> <Plug>(ale_next_wrap)
 
